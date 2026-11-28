@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { CarController, emptyInput } from './car';
-import { PITCH, type CityData } from './city';
-import type { ModelMap } from './assets';
+import { CarController, emptyInput } from './car.ts';
+import { PITCH, type CityData } from './city.ts';
+import type { ModelMap } from './assets.ts';
 
 interface Cop {
   car: CarController;
