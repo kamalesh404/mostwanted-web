@@ -97,3 +97,18 @@ test('collision velocity response dampens speed and prevents unbounded rebound',
   assert.ok(vel.length() < 25);
 });
 
+
+import { wrapAngleRad, computeHeatEscalation } from '../src/police.ts';
+
+test('wrapAngleRad normalizes angles into [-PI, PI]', () => {
+  assert.ok(Math.abs(wrapAngleRad(Math.PI * 3) - Math.PI) < 1e-9);
+  assert.ok(Math.abs(wrapAngleRad(-Math.PI * 2.5) + Math.PI * 0.5) < 1e-9);
+});
+
+test('computeHeatEscalation caps heat at 5 stars', () => {
+  const stepUp = computeHeatEscalation(1.0, 2);
+  assert.deepEqual(stepUp, { heat: 3, meter: 0.3, escalated: true });
+
+  const maxed = computeHeatEscalation(1.0, 5);
+  assert.deepEqual(maxed, { heat: 5, meter: 1.0, escalated: false });
+});
