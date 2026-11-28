@@ -239,3 +239,20 @@ export class PoliceSystem {
     return m;
   }
 }
+
+
+/** Wrap an angle delta in radians into [-PI, PI]. */
+export function wrapAngleRad(angle: number): number {
+  let a = angle;
+  while (a > Math.PI) a -= 2 * Math.PI;
+  while (a < -Math.PI) a += 2 * Math.PI;
+  return a;
+}
+
+/** Determine next heat level (0..5) and reset meter on escalation. */
+export function computeHeatEscalation(meter: number, currentHeat: number): { heat: number; meter: number; escalated: boolean } {
+  if (meter >= 1 && currentHeat < 5) {
+    return { heat: currentHeat + 1, meter: 0.3, escalated: true };
+  }
+  return { heat: currentHeat, meter: Math.max(0, Math.min(1, meter)), escalated: false };
+}
