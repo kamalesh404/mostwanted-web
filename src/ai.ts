@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { CarController, emptyInput, type CarInput } from './car';
-import { GRID, PITCH, ROAD_W, type CityData } from './city';
-import type { ModelMap } from './assets';
+import { CarController, emptyInput, type CarInput } from './car.ts';
+import { GRID, PITCH, ROAD_W, type CityData } from './city.ts';
+import type { ModelMap } from './assets.ts';
 
 const LANE = ROAD_W / 4 + 0.4; // lane center offset from road centerline
 const TRAFFIC_MODELS = ['sedan_1', 'sedan_2', 'taxi_1', 'van_1'];
