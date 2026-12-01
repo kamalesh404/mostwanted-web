@@ -168,3 +168,14 @@ export class Racer {
     return m;
   }
 }
+
+
+/** Return true if a simulated traffic entity exceeds active culling radius. */
+export function shouldCullTraffic(distanceMeters: number, maxRadiusMeters = 480): boolean {
+  return distanceMeters > maxRadiusMeters;
+}
+
+/** Blend current traffic speed smoothly toward desired lane speed. */
+export function stepTrafficSpeed(current: number, target: number, dt: number, accelRate = 2): number {
+  return current + (target - current) * Math.min(1, Math.max(0, dt * accelRate));
+}
