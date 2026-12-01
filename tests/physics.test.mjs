@@ -112,3 +112,17 @@ test('computeHeatEscalation caps heat at 5 stars', () => {
   const maxed = computeHeatEscalation(1.0, 5);
   assert.deepEqual(maxed, { heat: 5, meter: 1.0, escalated: false });
 });
+
+import { shouldCullTraffic, stepTrafficSpeed } from '../src/ai.ts';
+
+test('shouldCullTraffic detects out-of-range vehicles', () => {
+  assert.equal(shouldCullTraffic(510, 480), true);
+  assert.equal(shouldCullTraffic(320, 480), false);
+});
+
+test('stepTrafficSpeed approaches target without overshoot', () => {
+  const next = stepTrafficSpeed(10, 20, 0.25, 2);
+  assert.equal(next, 15);
+  const clamped = stepTrafficSpeed(10, 20, 2.0, 2);
+  assert.equal(clamped, 20);
+});
